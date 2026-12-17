@@ -1,6 +1,8 @@
 {
   "name": "gemini-yolo",
-  "version": "0.1.0",
-  "description": "Antigravity CLI(agy)를 권한 확인 없이(--dangerously-skip-permissions) 백그라운드로 직접 실행하는 스킬. 기본 Gemini 4 Neon medium, 로그로 진행 상황 확인.",
-  "author": { "name": "duddudcns" }
+  "version": "0.2.0",
+  "description": "Antigravity CLI(agy)를 권한 확인 없이 백그라운드로 직접 실행하는 스킬. 모델 목록은 agy에서 실시간으로 읽고 계열 이름이면 최신 버전을 쓴다. 기본 최신 Neon medium.",
+  "author": {
+    "name": "duddudcns"
+  }
 }

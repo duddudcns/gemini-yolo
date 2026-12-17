@@ -4,7 +4,9 @@ Claude Code 플러그인. Google Antigravity CLI(`agy`)를 **권한 확인 없�
 
 - Gemini CLI는 2026-06-18부터 개인 구글 계정을 받지 않는다. 후속이 Antigravity CLI(`agy`)다.
 - 출력은 stream-json 로그로 남고, `status.sh`가 사람이 읽는 줄(`[tool] ...`, `[text] ...`)로 바꿔 보여 준다.
-- 기본 모델은 **Gemini 4 Neon, effort medium**. 요청이 있을 때만 다른 모델·effort를 쓴다.
+- 기본 모델은 **최신 Gemini Neon, effort medium**. 요청이 있을 때만 다른 모델·effort를 쓴다.
+- 모델 목록은 코드에 박지 않고 매번 `agy models`로 읽는다. `models.sh`가 계정에서 지금 쓸 수 있는 모델을 계열별(최신 버전, effort)로 보여 준다.
+- `neon`, `opus`처럼 계열 이름으로 부르면 그 계열의 최신 버전을 쓴다. Gemini 4.1 Neon이 나오면 코드 수정 없이 그쪽으로 간다.
 - Neon은 Google AI Pro 이상에서만 된다. Free·AI Plus 계정이면 기본값이 같은 effort의 Hydrogen으로 내려가고 로그 첫 줄에 경고가 남는다.
 
 필요: `agy` 설치·로그인(`irm https://antigravity.google/cli/install.ps1 | iex`, 처음 `agy` 실행 시 구글 로그인). 설치: `/plugin install gemini-yolo@duddudcns`

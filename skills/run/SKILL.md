@@ -1,6 +1,6 @@
 ---
 name: run
-description: Run a task on Gemini (Google Antigravity CLI, `agy`) directly, with no permission prompts (`--dangerously-skip-permissions`), in the background, and watch its progress from the log file. Use whenever work should go to Gemini / agy / Antigravity (code edits, file review, research, a second opinion from another model). Default model Gemini 4 Neon at medium effort; pass another model or effort only when the user names one.
+description: Run a task on Gemini (Google Antigravity CLI, `agy`) directly, with no permission prompts (`--dangerously-skip-permissions`), in the background, and watch its progress from the log file. Use whenever work should go to Gemini / agy / Antigravity (code edits, file review, research, a second opinion from another model). Default: the newest Gemini Neon at medium effort. Models come live from `agy models` (models.sh lists them); a family name (neon, opus, ...) always means its newest version. Pass another model or effort only when the user names one.
 ---
 
 # Gemini with full access (`agy --dangerously-skip-permissions`)
@@ -12,12 +12,20 @@ stream-json event log to a file you can read at any time, the same way `codex-yo
 Scripts live next to this file: `${CLAUDE_PLUGIN_ROOT}/skills/run/scripts/`. Below, `$S` means that folder.
 
 ## Model and effort
-- Default (fixed): **Gemini 4 Neon, effort `medium`** (`gemini-4-neon-medium`).
-- When the user names a model or effort for a job, pass it: model as a family (`neon`, `hydrogen`, `carbon`) or a
-  full id (`gemini-4-neon-xhigh`); effort `low|medium|high|xhigh`. `run.sh` builds `gemini-4-<family>-<effort>`.
-- Neon needs Google AI Pro or Ultra. On Free / AI Plus only Hydrogen exists: the **default** then falls back to
-  `gemini-4-hydrogen-<effort>` and the first log line says `WARNING: ... not available`. Tell the user. An
-  **explicitly requested** model that the account lacks stops the job (exit 2) and lists the models it has.
+- Default (fixed): the **newest Gemini Neon, effort `medium`**.
+- The model list is never hard-coded: `run.sh` reads the live `agy models` listing on every job.
+  **When the user asks which models exist, or before they pick one, run `bash "$S/models.sh"` and show its output.**
+  It prints one line per family with its newest version and efforts, e.g.
+  `neon  gemini-4-neon  [low, medium, high, xhigh]`.
+- When the user names a model or effort for a job, pass it to `run.sh`:
+  - a **family** (`neon`, `carbon`, `hydrogen`, `opus`, `sonnet`, `orchestrator-neon`): picks the **newest version**
+    of it on the account, so `neon` becomes `gemini-4.1-neon` the day that ships. Never write a version for a family.
+  - a **base** with a version (`gemini-4-carbon`) pins that version; a **full id** (`gemini-4-neon-xhigh`) is used as is.
+  - effort `low|medium|high|xhigh` (default `medium`). An effort the model lacks stops the job and lists the
+    efforts it has. Models with no effort levels (Orchestrator) ignore it, with a warning.
+- Neon needs Google AI Pro or Ultra. On Free / AI Plus the **default** falls back to the newest Hydrogen and the first
+  log line says `WARNING: neon is not available`. Tell the user. An **explicitly requested** model that the account
+  lacks stops the job (exit 2) and lists the families it has.
 
 ## Run it
 1. Write the task into a prompt file in the session scratchpad (never in the project).
